@@ -22,3 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('menu.urls'))
 ]
+
+# Concatenar arquivos de media e static ao urlpatterns, settings 
+# do django conf 
