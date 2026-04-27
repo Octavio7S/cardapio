@@ -5,7 +5,6 @@ from django.db import models
 class Restaurant(models.Model): 
     name = models.CharField(max_length=70)
     whatsapp = models.CharField(max_length=20)
-    endereco = models.CharField(max_length=70)
     logo = models.ImageField(upload_to='menu/covers/logo/%Y/%m/%d/')
     slug = models.SlugField(unique=True)
 
@@ -32,18 +31,55 @@ class Product(models.Model):
         Category, on_delete=models.SET_NULL, null=True, blank=True
     )
 
-    image = models.ImageField(upload_to='menu/covers/%Y/%m/%d/')
-    description = models.TextField()
+    image = models.ImageField(
+        upload_to='menu/covers/%Y/%m/%d/', 
+        null=True, 
+        blank=True,
+    )
+    
+    description = models.TextField(blank=True)
     available = models.BooleanField(default=True)
-    position = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    has_stock_control = models.BooleanField(default=False)
+    stock = models.IntegerField(null=True, blank=True)
+
+
+    def is_available(self):
+        if not self.available:
+            return False
+    
+        if self.has_stock_control:
+            if self.stock is None or self.stock <= 0:
+                return False
+        
+        return True
+
 
     def __str__(self) -> str:
         return self.name
 
 
 class Order(models.Model):
+    restaurant = models.ForeignKey(
+        Restaurant, on_delete=models.CASCADE
+    )
+
     client_name = models.CharField(max_length=100)
     client_whatsapp = models.CharField(max_length=20)
+
+    PAYMENT_CHOICES = [
+        ('pix', 'Pix'),
+        ('cash', 'Dinheiro'),
+        ('card', 'Cartão'),
+    ]
+
+    payment_method = models.CharField(
+        max_length=10,
+        choices=PAYMENT_CHOICES,
+        blank=True,
+        null=True
+    )
+    
     STATUS_CHOICES = [
         ('pending', 'Pendente'),
         ('received', 'Recebido'),
@@ -55,21 +91,20 @@ class Order(models.Model):
     status = models.CharField(
         max_length=20,
         choices=STATUS_CHOICES,
-        default='pending'
+        default='pending',
     )
     created_at = models.DateTimeField(auto_now_add=True)
 
-    restaurant = models.ForeignKey(
-        Restaurant, on_delete=models.CASCADE
-    )
-    total = models.DecimalField(max_digits=10, decimal_places=2)
 
     def __str__(self) -> str:
         return self.client_name
 
 
-class ItemOrder(models.Model):
+class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    quantity = models.PositiveIntegerField()
-    price = models.DecimalField(max_digits=8, decimal_places=2)
+    quantity = models.PositiveIntegerField(default=1)
+    unit_price = models.DecimalField(max_digits=8, decimal_places=2)
+
+    def get_total(self):
+        return self.quantity * self.unit_price

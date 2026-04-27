@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product, Restaurant, Category, Order, ItemOrder
+from .models import Product, Restaurant, Category, Order, OrderItem
 
 # Register your models here
 
@@ -23,6 +23,6 @@ class OrderAdmin(admin.ModelAdmin):
     ...
 
 
-@admin.register(ItemOrder)
-class ItemOrderAdmin(admin.ModelAdmin):
+@admin.register(OrderItem)
+class OrderItemAdmin(admin.ModelAdmin):
     ...

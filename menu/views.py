@@ -8,3 +8,6 @@ def home(request):
     return render(request, 'global/home.html', {
         'produtos': products
     })
+
+# if quantidade > product.stock:
+# ERRO.
