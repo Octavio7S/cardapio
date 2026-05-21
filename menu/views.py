@@ -1,12 +1,18 @@
 from django.shortcuts import render
-from .models import Product
+from .models import Restaurant, Product
 # Create your views here.
 
-def home(request):
-    products = Product.objects.all()
-    
-    return render(request, 'global/home.html', {
-        'produtos': products
+def home(request, restaurant_slug):
+    restaurant = Restaurant.objects.get(slug=restaurant_slug)
+
+    products = Product.objects.filter(
+        restaurant=restaurant,
+        available=True
+    )
+
+    return render(request, 'menu/home.html', {
+        'restaurant': restaurant,
+        'products': products
     })
 
 # if quantidade > product.stock:

@@ -4,5 +4,5 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.home, name='home')
+    path('<slug:restaurant_slug>/', views.home, name='home')
 ]
