@@ -38,7 +38,6 @@ def restaurant_create(request):
 def home(request, restaurant_slug):
     restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
 
-    # Filter products that are available and respect stock control
     products = Product.objects.filter(
         restaurant=restaurant,
         available=True

@@ -9,7 +9,7 @@
 <form method="post" enctype="multipart/form-data" class="form-card">
   {% csrf_token %}
   {{ form.as_p }}
-  <div>
+  <div class="form-actions">
     <button class="btn primary" type="submit">Cadastrar</button>
     <a class="btn outline" href="/restaurants/">Cancelar</a>
   </div>
