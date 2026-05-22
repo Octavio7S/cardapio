@@ -2,6 +2,9 @@ from django.shortcuts import render
 from .models import Restaurant, Product
 # Create your views here.
 
+def institutional_home(request):
+    return render(request, 'menu/institutional_home.html')
+
 def home(request, restaurant_slug):
     restaurant = Restaurant.objects.get(slug=restaurant_slug)
 
@@ -14,6 +17,3 @@ def home(request, restaurant_slug):
         'restaurant': restaurant,
         'products': products
     })
-
-# if quantidade > product.stock:
-# ERRO.
