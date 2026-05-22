@@ -1,0 +1,18 @@
+{% extends 'global/base.html' %}
+
+{% block title %}Cadastrar Restaurante{% endblock %}
+
+{% block content %}
+
+<h2>Cadastrar meu restaurante</h2>
+
+<form method="post" enctype="multipart/form-data" class="form-card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div>
+    <button class="btn primary" type="submit">Cadastrar</button>
+    <a class="btn outline" href="/restaurants/">Cancelar</a>
+  </div>
+</form>
+
+{% endblock %}
