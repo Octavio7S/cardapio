@@ -1,10 +1,15 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}MENU{% endblock %}</title>
-    {% load static %}
+
     <link rel="stylesheet" href="{% static 'styles.css' %}">
+
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'institutional_home.css' %}">
+    <link rel="stylesheet" href="{% static 'restaurant_form.css' %}">
 </head>
 <body>
 

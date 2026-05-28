@@ -2,8 +2,35 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from django.db.models import Q
 
-from .models import Restaurant, Product
+from .models import Restaurant, Product, OrderItem, Order
 from .forms import RestaurantForm
+
+def add_to_cart(request, product_id):
+
+    product = get_object_or_404(Product, id=product_id, available=True)
+    order = Order.objects.create(
+        restaurant=product.restaurant,
+        client_name='Cliente Teste',
+        client_whatsapp='999999999'
+    )
+    OrderItem.objects.create(
+        order=order,
+        product=product,
+        unit_price=product.price,
+    )
+    return redirect('cart')
+  
+
+def cart(request):
+    # Aqui você pode implementar a lógica para exibir os itens do carrinho
+    order = Order.objects.last()
+
+    items = order.orderitem_set.all()
+
+    return render(request, 'menu/cart.html', {
+        'order': order,
+        'items': items
+    })
 
 
 def institutional_home(request):

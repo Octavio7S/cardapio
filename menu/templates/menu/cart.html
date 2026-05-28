@@ -1,0 +1,20 @@
+{% extends 'global/base.html' %}
+
+{% block title %}Carrinho de Compras{% endblock %}
+
+{% block content %}
+<h2>Carrinho de Compras</h2>
+
+{% for item in items %}
+
+<p>{{ item.product.name }}</p>
+<p>{{ item.quantity }}</p>
+<p>{{ item.unit_price }}</p>
+
+{% endfor %}
+
+<p>Aqui você pode revisar os itens adicionados ao seu carrinho, deseja -
+    <a href="{% url 'home' restaurant_slug=order.restaurant.slug %}">continuar comprando</a> ou
+    <a href="#">finalizar a compra</a>.
+</p>
+{% endblock %}

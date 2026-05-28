@@ -1,8 +1,12 @@
 {% extends 'global/base.html' %}
-
+{% load static %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'institutional_home.css' %}">
+{% endblock extra_css %}
 {% block title %}Delivery Multi-Restaurantes — Nossa Plataforma{% endblock %}
 
 {% block content %}
+
 
 <section class="hero">
   <div class="container hero-inner">
@@ -15,20 +19,28 @@
   </div>
 </section>
 
-<section class="container features">
-  <h2>Como funciona</h2>
-  <div class="feature-grid">
-    <div class="feature">
-      <h3>Escolha</h3>
-      <p>Encontre restaurantes e veja menus reais atualizados.</p>
-    </div>
-    <div class="feature">
-      <h3>Peça</h3>
-      <p>Faça o pedido pela plataforma de forma simples.</p>
-    </div>
-    <div class="feature">
-      <h3>Receba</h3>
-      <p>Acompanhe a entrega até a sua porta ou retire no local.</p>
+<section class="about">
+  <div class="container">
+    <h2>Quem somos</h2>
+
+    <div class="description">
+      <p>
+      Somos um sistema de delivery e cardápio digital criado para
+      empreendedores que desejam vender online de forma simples,
+      organizada e profissional — até mesmo diretamente da própria residência.
+      </p>
+
+      <p>
+      Nosso objetivo é oferecer clareza sobre vendas, pedidos e estoque,
+      permitindo que os estabelecimentos foquem no que realmente importa:
+      seus clientes.
+      </p>
+
+      <p>
+      Para os clientes, oferecemos uma experiência prática e intuitiva,
+      trazendo a sensação de estar em um verdadeiro restaurante,
+      com cardápio organizado e facilidade para realizar pedidos.
+      </p>
     </div>
   </div>
 </section>

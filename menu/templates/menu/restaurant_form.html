@@ -1,4 +1,8 @@
 {% extends 'global/base.html' %}
+{% load static %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'restaurant_form.css' %}">
+{% endblock extra_css %}
 
 {% block title %}Cadastrar Restaurante{% endblock %}
 
