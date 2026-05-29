@@ -7,17 +7,22 @@ from .forms import RestaurantForm
 
 def add_to_cart(request, product_id):
 
+    restaurant = get_object_or_404(Restaurant, product__id=product_id)
     product = get_object_or_404(Product, id=product_id, available=True)
-    order = Order.objects.create(
-        restaurant=product.restaurant,
-        client_name='Cliente Teste',
-        client_whatsapp='999999999'
-    )
-    OrderItem.objects.create(
+    order = Order.objects.last()
+
+
+    order_item, created = OrderItem.objects.get_or_create(
         order=order,
         product=product,
         unit_price=product.price,
     )
+
+    if not created:
+        order_item.quantity += 1
+        order_item.save()
+
+
     return redirect('cart')
   
 
