@@ -1,20 +1,33 @@
 {% extends 'global/base.html' %}
 
-{% block title %}Carrinho de Compras{% endblock %}
+{% block title %}
+  Carrinho de Compras
+{% endblock %}
 
 {% block content %}
-<h2>Carrinho de Compras</h2>
+  <h2>Carrinho de Compras</h2>
 
-{% for item in items %}
+  {% for item in items %}
+    <p>{{ item.product.name }}</p>
+    <p>{{ item.quantity }}</p>
+    <p>{{ item.unit_price }}</p>
+    <div class="remove-cart">
+      <form action="{% url 'remove_from_cart' item.product.id %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">remover do carrinho</button>
+      </form>
+    </div>
+  {% endfor %}
 
-<p>{{ item.product.name }}</p>
-<p>{{ item.quantity }}</p>
-<p>{{ item.unit_price }}</p>
+  {% if items == 0 %}
+    <p>Seu carrinho está vazio. Volte para o menu e adicione alguns itens.
+        <a href="{% url 'home' restaurant_slug=order.restaurant.slug %}">Voltar ao menu</a>
+    </p>
+  {% endif %}
 
-{% endfor %}
-
-<p>Aqui você pode revisar os itens adicionados ao seu carrinho, deseja -
+  <p>
+    Aqui você pode revisar os itens adicionados ao seu carrinho, deseja -
     <a href="{% url 'home' restaurant_slug=order.restaurant.slug %}">continuar comprando</a> ou
     <a href="#">finalizar a compra</a>.
-</p>
+  </p>
 {% endblock %}

@@ -5,11 +5,37 @@ from django.db.models import Q
 from .models import Restaurant, Product, OrderItem, Order
 from .forms import RestaurantForm
 
+def remove_from_cart(request, product_id):
+    order_id = request.session.get("order_id")
+    if not order_id:
+        return redirect('cart')
+
+    order = get_object_or_404(Order, id=order_id)
+    order_item = get_object_or_404(OrderItem, order=order, product__id=product_id)
+
+    if order_item.quantity > 1:
+        order_item.quantity -= 1
+        order_item.save()
+    else:
+        order_item.delete()
+
+    return redirect('cart')
+
 def add_to_cart(request, product_id):
 
     restaurant = get_object_or_404(Restaurant, product__id=product_id)
     product = get_object_or_404(Product, id=product_id, available=True)
-    order = Order.objects.last()
+    order_id = request.session.get("order_id")
+    
+    if order_id:
+        order = get_object_or_404(Order, id=order_id)
+    else:
+        order = None
+
+
+    if order is None:
+        order = Order.objects.create(restaurant=restaurant)
+        request.session['order_id'] = order.id
 
 
     order_item, created = OrderItem.objects.get_or_create(
@@ -17,6 +43,7 @@ def add_to_cart(request, product_id):
         product=product,
         unit_price=product.price,
     )
+
 
     if not created:
         order_item.quantity += 1
@@ -28,9 +55,28 @@ def add_to_cart(request, product_id):
 
 def cart(request):
     # Aqui você pode implementar a lógica para exibir os itens do carrinho
-    order = Order.objects.last()
+    order_id = request.session.get("order_id")
+
+    if order_id:
+        order = get_object_or_404(Order, id=order_id)
+    else:
+        order = None
+
+    if order is None:
+        return render(request, 'menu/cart.html', {
+            'order': None,
+            'items': []
+        })
 
     items = order.orderitem_set.all()
+
+    if items is None or len(items) == 0:
+        del request.session['order_id']
+
+        return render(request, 'menu/cart.html', {
+            'order': order,
+            'items': []
+        })
 
     return render(request, 'menu/cart.html', {
         'order': order,
