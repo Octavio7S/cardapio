@@ -5,6 +5,23 @@ from django.db.models import Q
 from .models import Restaurant, Product, OrderItem, Order
 from .forms import RestaurantForm
 
+def checkout(request):
+    order_id = request.session.get("order_id")
+    if not order_id:
+        return redirect('cart')
+
+    order = get_object_or_404(Order, id=order_id)
+    items = order.orderitem_set.all()
+
+    if items is None or len(items) == 0:
+        del request.session['order_id']
+        return redirect('cart')
+
+    return render(request, 'menu/checkout.html', {
+        'order': order,
+        'items': items
+    })
+
 def remove_from_cart(request, product_id):
     order_id = request.session.get("order_id")
     if not order_id:
@@ -28,7 +45,7 @@ def add_to_cart(request, product_id):
     order_id = request.session.get("order_id")
     
     if order_id:
-        order = get_object_or_404(Order, id=order_id)
+        order = Order.objects.filter(id=order_id, restaurant=restaurant).first()
     else:
         order = None
 
@@ -54,7 +71,7 @@ def add_to_cart(request, product_id):
   
 
 def cart(request):
-    # Aqui você pode implementar a lógica para exibir os itens do carrinho
+    # Exibir os itens do carrinho
     order_id = request.session.get("order_id")
 
     if order_id:

@@ -1,0 +1,23 @@
+{% extends "global/base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h2>Checkout</h2>
+<form method="POST" action="{% url 'checkout' %}">
+    {% csrf_token %}
+    <label for="name">Nome:</label>
+    <input type="text" id="name" name="name" required><br><br>
+    <label for="address">Endereço:</label>
+    <input type="text" id="address" name="address" required><br><br>
+    <label for="whatsapp">WhatsApp:</label>
+    <input type="text" id="whatsapp" name="whatsapp" required><br><br>
+    <label for="payment_method">Método de Pagamento:</label>
+    <select id="payment_method" name="payment_method" required>
+        <option value="credit_card">Cartão de Crédito</option>
+        <option value="debit_card">Cartão de Débito</option>
+        <option value="paypal">PayPal</option>
+    </select><br><br>
+    <button type="submit">Finalizar Compra</button>
+</form>
+{% endblock %}  

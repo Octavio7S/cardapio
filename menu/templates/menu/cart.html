@@ -28,6 +28,6 @@
   <p>
     Aqui você pode revisar os itens adicionados ao seu carrinho, deseja -
     <a href="{% url 'home' restaurant_slug=order.restaurant.slug %}">continuar comprando</a> ou
-    <a href="#">finalizar a compra</a>.
+    <a href="{% url 'checkout' %}">finalizar a compra</a>.
   </p>
 {% endblock %}
