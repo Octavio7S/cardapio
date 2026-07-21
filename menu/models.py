@@ -95,6 +95,10 @@ class Order(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
 
+    def get_total_price(self):
+        total = sum(item.get_total_price() for item in self.orderitem_set.all())
+        return total
+
 
     def __str__(self) -> str:
         return self.client_name
@@ -106,5 +110,5 @@ class OrderItem(models.Model):
     quantity = models.PositiveIntegerField(default=1)
     unit_price = models.DecimalField(max_digits=8, decimal_places=2)
 
-    def get_total(self):
+    def get_total_price(self):
         return self.quantity * self.unit_price

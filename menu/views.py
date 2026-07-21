@@ -22,6 +22,35 @@ def checkout(request):
         'items': items
     })
 
+def increase_quantity(request, product_id):
+    order_id = request.session.get("order_id")
+    if not order_id:
+        return redirect('cart')
+
+    order = get_object_or_404(Order, id=order_id)
+    order_item = get_object_or_404(OrderItem, order=order, product__id=product_id)
+
+    order_item.quantity += 1
+    order_item.save()
+
+    return redirect('cart')
+
+def decrease_quantity(request, product_id):
+    order_id = request.session.get("order_id")
+    if not order_id:
+        return redirect('cart')
+
+    order = get_object_or_404(Order, id=order_id)
+    order_item = get_object_or_404(OrderItem, order=order, product__id=product_id)
+
+    if order_item.quantity > 1:
+        order_item.quantity -= 1
+        order_item.save()
+    else:
+        order_item.delete()
+
+    return redirect('cart')
+
 def remove_from_cart(request, product_id):
     order_id = request.session.get("order_id")
     if not order_id:
@@ -81,8 +110,7 @@ def cart(request):
 
     if order is None:
         return render(request, 'menu/cart.html', {
-            'order': None,
-            'items': []
+            'items': [],
         })
 
     items = order.orderitem_set.all()
