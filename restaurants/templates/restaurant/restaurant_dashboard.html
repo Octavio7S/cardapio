@@ -1,0 +1,10 @@
+{% include "global/base.html" %}
+
+{% block title %}{{ restaurant.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ restaurant.name }}</h1>
+<p>{{ item.name }}</p>
+<p>{{ restaurant.description }}</p>
+<a href="{% url 'register_product' restaurant_slug=restaurant.slug %}" class="btn btn-primary">Register Product</a>
+{% endblock %}

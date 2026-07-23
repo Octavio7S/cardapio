@@ -22,9 +22,9 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('orders.urls')),
     path('', include('menu.urls')),
-    path('orders/', include('orders.urls')),
-    path('restaurants/', include('restaurants.urls')),
+    path('', include('restaurants.urls')),
 ]
 
 

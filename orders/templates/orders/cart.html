@@ -5,43 +5,71 @@
 {% endblock %}
 
 {% block content %}
-  <h2>Carrinho de Compras</h2>
 
-  {% for item in items %}
-    <p>{{ item.product.name }}</p>
-    <p>{{ item.quantity }}
-      <form action="{% url 'increase_quantity' item.product.id %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">+</button>
-      </form>
-      <form action="{% url 'decrease_quantity' item.product.id %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">-</button>
-      </form>
-    </p>
-    <p>{{ item.unit_price }}</p>
-    <p>{{ item.get_total_price }}</p>
-    <div class="remove-cart">
-      <form action="{% url 'remove_from_cart' item.product.id %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">remover do carrinho</button>
-      </form>
+<h2>Carrinho de Compras</h2>
+
+{% if items %}
+
+    {% for item in items %}
+        <p>{{ item.product.name }}</p>
+
+        <p>
+            {{ item.quantity }}
+
+            <form action="{% url 'increase_quantity' item.product.id %}" method="POST">
+                {% csrf_token %}
+                <button type="submit">+</button>
+            </form>
+
+            <form action="{% url 'decrease_quantity' item.product.id %}" method="POST">
+                {% csrf_token %}
+                <button type="submit">-</button>
+            </form>
+        </p>
+
+        <p>{{ item.unit_price }}</p>
+        <p>{{ item.get_total_price }}</p>
+
+        <form action="{% url 'remove_from_cart' item.product.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit">
+                remover do carrinho
+            </button>
+        </form>
+
+    {% endfor %}
+
+
+    <div>
+        <p>
+            <strong>Total:</strong>
+            {{ order.get_total_price }}
+        </p>
     </div>
-  {% endfor %}
 
-  <div>
-    <p><strong>Total:</strong> {{ order.get_total_price }}</p>
-  </div>
 
-  {% if items == 0 %}
-    <p>Seu carrinho está vazio. Volte para o menu e adicione alguns itens.
-        <a href="{% url 'home' restaurant_slug=order.restaurant.slug %}">Voltar ao menu</a>
+    <p>
+        Continuar comprando:
+        <a href="{% url 'home' restaurant_slug=order.restaurant.slug %}">
+            voltar ao menu
+        </a>
     </p>
-  {% endif %}
 
-  <p>
-    Aqui você pode revisar os itens adicionados ao seu carrinho, deseja -
-    <a href="{% url 'home' restaurant_slug=order.restaurant.slug %}">continuar comprando</a> ou
-    <a href="{% url 'checkout' %}">finalizar a compra</a>.
-  </p>
+    <a href="{% url 'checkout' %}">
+        finalizar compra
+    </a>
+
+
+{% else %}
+
+    <p>
+        Seu carrinho está vazio.
+    </p>
+
+    <a href="{% url 'restaurants_list' %}">
+        Escolher restaurante
+    </a>
+
+{% endif %}
+
 {% endblock %}

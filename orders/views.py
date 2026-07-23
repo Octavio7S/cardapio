@@ -122,6 +122,11 @@ def cart(request):
     # Exibir os itens do carrinho
     order_id = request.session.get("order_id")
 
+    if not order_id:
+        return render(request, 'orders/cart.html', {
+            'items': [],
+        })
+
     if order_id:
         order = get_object_or_404(Order, id=order_id)
     else:
