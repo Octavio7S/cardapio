@@ -1,0 +1,25 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+
+    {% for order in orders %}
+
+        <h3>Pedido #{{ order.id }}</h3>
+
+        <p>{{ order.client_name }}</p>
+        <p>{{ order.client_phone }}</p>
+        <p>{{ order.client_address }}</p>
+
+        {% for item in order.orderitem_set.all %}
+            <p>
+                {{ item.quantity }}x
+                {{ item.product.name }}
+                <strong>R$ {{ item.product.price }}</strong>
+            </p>
+            <p>Total: R$ {{ item.get_total_price }}</p>
+            <p>Pagamento: {{ order.payment_method }}</p>
+        {% endfor %}
+
+    {% endfor %}
+
+{% endblock %}
