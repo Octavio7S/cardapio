@@ -8,4 +8,5 @@
 <a href="#">Admin</a>
 <a href="{% url 'restaurant_orders' restaurant_slug=restaurant.slug %}">Pedidos</a>
 <a href="{% url 'register_product' restaurant_slug=restaurant.slug %}" class="btn btn-primary">Register Product</a>
+<a href="{% url 'kitchen_dashboard' restaurant_slug=restaurant.slug %}">Kitchen</a>
 {% endblock %}

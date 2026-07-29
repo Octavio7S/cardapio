@@ -1,0 +1,39 @@
+{% extends 'global/base.html' %}
+{% load static %}
+
+{% block content %}
+  {% for order in orders %}
+    <h3>Pedido #{{ order.id }}</h3>
+
+    <p>Status: {{ order.get_status_display }}</p>
+
+    <p>{{ order.client_name }}</p>
+    <p>{{ order.client_address }}</p>
+
+    {% for item in order.orderitem_set.all %}
+      <p>
+        {{ item.quantity }}x
+        {{ item.product.name }}
+        <strong>R$ {{ item.product.price }}</strong>
+      </p>
+      <p>Total: R$ {{ item.get_total_price }}</p>
+      <p>Pagamento: {{ order.payment_method }}</p>
+    {% endfor %}
+    <div class="update_status">
+      <form action="{% url 'update_order_status' order.id %}" method="POST">
+        {% csrf_token %}
+
+        {% if order.status == 'received' %}
+          <input type="hidden" name="status" value="preparing" />
+          <button type="submit">Iniciar preparo</button>
+        {% elif order.status == 'preparing' %}
+          <input type="hidden" name="status" value="ready" />
+          <button type="submit">Marcar como pronto</button>
+        {% elif order.status == 'ready' %}
+          <input type="hidden" name="status" value="delivered" />
+          <button type="submit">Marcar como entregue</button>
+        {% endif %}
+      </form>
+    </div>
+  {% endfor %}
+{% endblock %}

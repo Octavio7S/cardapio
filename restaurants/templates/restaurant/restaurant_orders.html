@@ -7,7 +7,6 @@
         <h3>Pedido #{{ order.id }}</h3>
 
         <p>{{ order.client_name }}</p>
-        <p>{{ order.client_phone }}</p>
         <p>{{ order.client_address }}</p>
 
         {% for item in order.orderitem_set.all %}
@@ -19,7 +18,8 @@
             <p>Total: R$ {{ item.get_total_price }}</p>
             <p>Pagamento: {{ order.payment_method }}</p>
         {% endfor %}
-
+        <strong>Total: R$ {{ order.get_total_price }}</strong>
+            <button type="button" onclick="location.href='{% url 'accept_order' order.id %}'">Accept Order</button>
     {% endfor %}
 
 {% endblock %}

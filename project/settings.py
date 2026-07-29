@@ -128,4 +128,6 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Serve app-level static files in development
 STATICFILES_DIRS = [
     BASE_DIR / 'menu' / 'static',
+    BASE_DIR / 'orders' / 'static',
+    BASE_DIR / 'restaurants' / 'static',
 ]

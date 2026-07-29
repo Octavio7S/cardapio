@@ -3,9 +3,51 @@ from .models import Restaurant
 from .forms import RestaurantForm
 from orders.models import Order, OrderItem
 
-def restaurant_orders(request, restaurant_slug):
-    orders = Order.objects.filter(restaurant__slug=restaurant_slug).order_by('-created_at')
+def update_order_status(request, order_id):
+    order = get_object_or_404(Order, id=order_id)
+
+    if request.method == 'POST':
+        order.status = request.POST.get('status')
+        order.save()
+        return redirect('kitchen_dashboard', restaurant_slug=order.restaurant.slug)
+
+def kitchen_dashboard(request, restaurant_slug):
     restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
+
+    orders = Order.objects.filter(
+        restaurant=restaurant,
+        status__in=[
+            'received',
+            'preparing',
+            'ready',
+            'delivered',
+        ]
+    ).order_by('-created_at')
+
+
+    return render(request, 'restaurant/kitchen_dashboard.html', {
+        'orders': orders,
+        'restaurant_slug': restaurant_slug,
+    })
+
+
+def accept_order(request, order_id):
+    order = get_object_or_404(Order, id=order_id)
+
+    order.status = 'received'
+    order.save()
+
+    return redirect('kitchen_dashboard', restaurant_slug=order.restaurant.slug)
+
+
+def restaurant_orders(request, restaurant_slug):
+    orders = Order.objects.filter(
+        restaurant__slug=restaurant_slug,
+        status__in=['pending']
+    ).order_by('-created_at')
+    restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
+
+    
 
     return render(request, 'restaurant/restaurant_orders.html', {
         'restaurant': restaurant,
