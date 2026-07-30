@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Restaurant
-from .forms import RestaurantForm
+from .forms import RestaurantForm, UserForm
 from orders.models import Order, OrderItem
+from django.contrib.auth import authenticate, login
 
 def update_order_status(request, order_id):
     order = get_object_or_404(Order, id=order_id)
@@ -62,8 +63,55 @@ def restaurant_dashboard(request, restaurant_slug):
     })
 
 
-def restaurant_create(request):
+def restaurant_login(request):
     if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            try:
+                restaurant = Restaurant.objects.get(owner=user)
+                return redirect('restaurant_dashboard', restaurant_slug=restaurant.slug)
+            except Restaurant.DoesNotExist:
+                return render(request, 'restaurant/restaurant_login.html', {
+                    'error': 'Você não possui um restaurante associado a esta conta.'
+                })
+        else:
+            return render(request, 'restaurant/restaurant_login.html', {
+                'error': 'Nome de usuário ou senha inválidos.'
+            })
+
+    return render(request, 'restaurant/restaurant_login.html')
+
+
+def restaurant_create(request):
+
+    if request.method == 'POST':
+
+        user_form = UserForm(request.POST)
+        restaurant_form = RestaurantForm(request.POST, request.FILES)
+        
+        if user_form.is_valid() and restaurant_form.is_valid():
+            
+            user = user_form.save()
+            
+            restaurant = restaurant_form.save(commit=False)
+            restaurant.owner = user
+            restaurant.save()
+            
+            return redirect('restaurant_dashboard', restaurant_slug=restaurant.slug)
+    else:
+        user_form = UserForm()
+        restaurant_form = RestaurantForm()
+
+    return render(request, 'restaurant/restaurant_form.html', {
+        'user_form': user_form,
+        'restaurant_form': restaurant_form,
+    })
+
+    ''' if request.method == 'POST':
         form = RestaurantForm(request.POST, request.FILES)
         if form.is_valid():
             restaurant = form.save()
@@ -73,4 +121,5 @@ def restaurant_create(request):
 
     return render(request, 'restaurant/restaurant_form.html', {
         'form': form,
-    })
+    })'''
+    

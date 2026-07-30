@@ -1,22 +1,35 @@
 {% extends 'global/base.html' %}
 {% load static %}
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'restaurant_form.css' %}">
-{% endblock extra_css %}
+  <link rel="stylesheet" href="{% static 'restaurant_form.css' %}" />
+{% endblock %}
 
-{% block title %}Cadastrar Restaurante{% endblock %}
+{% block title %}
+  Cadastrar Restaurante
+{% endblock %}
 
 {% block content %}
+  <h2>Cadastrar meu restaurante</h2>
 
-<h2>Cadastrar meu restaurante</h2>
+  <form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
 
-<form method="post" enctype="multipart/form-data" class="form-card">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <div class="form-actions">
-    <button class="btn primary" type="submit">Cadastrar</button>
-    <a class="btn outline" href="/restaurants/">Cancelar</a>
-  </div>
-</form>
+    <div class="form-owner">
+      <h2>Dono</h2>
 
+      {{ user_form.as_p }}
+    </div>
+
+    <div class="form-restaurant">
+      <h2>Restaurant</h2>
+
+      {{ restaurant_form.as_p }}
+
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Cadastrar</button>
+      <a class="btn outline" href="/restaurants/">Cancelar</a>
+    </div>
+  </form>
 {% endblock %}
