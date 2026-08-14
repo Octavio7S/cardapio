@@ -3,7 +3,10 @@ from .models import Restaurant
 from .forms import RestaurantForm, UserForm
 from orders.models import Order, OrderItem
 from django.contrib.auth import authenticate, login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import logout
 
+@login_required
 def update_order_status(request, order_id):
     order = get_object_or_404(Order, id=order_id)
 
@@ -12,6 +15,7 @@ def update_order_status(request, order_id):
         order.save()
         return redirect('kitchen_dashboard', restaurant_slug=order.restaurant.slug)
 
+@login_required
 def kitchen_dashboard(request, restaurant_slug):
     restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
 
@@ -27,11 +31,12 @@ def kitchen_dashboard(request, restaurant_slug):
 
 
     return render(request, 'restaurant/kitchen_dashboard.html', {
+        'restaurant': restaurant,
         'orders': orders,
         'restaurant_slug': restaurant_slug,
     })
 
-
+@login_required
 def accept_order(request, order_id):
     order = get_object_or_404(Order, id=order_id)
 
@@ -41,6 +46,7 @@ def accept_order(request, order_id):
     return redirect('kitchen_dashboard', restaurant_slug=order.restaurant.slug)
 
 
+@login_required
 def restaurant_orders(request, restaurant_slug):
     orders = Order.objects.filter(
         restaurant__slug=restaurant_slug,
@@ -56,11 +62,17 @@ def restaurant_orders(request, restaurant_slug):
     })
 
 
+@login_required
 def restaurant_dashboard(request, restaurant_slug):
     restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
+
     return render(request, 'restaurant/restaurant_dashboard.html', {
         'restaurant': restaurant,
     })
+
+def restaurant_logout(request):
+    logout(request)
+    return redirect('restaurant_login')
 
 
 def restaurant_login(request):
@@ -81,6 +93,15 @@ def restaurant_login(request):
         else:
             return render(request, 'restaurant/restaurant_login.html', {
                 'error': 'Nome de usuário ou senha inválidos.'
+            })
+
+    if request.user.is_authenticated:
+        try:
+            restaurant = Restaurant.objects.get(owner=request.user)
+            return redirect('restaurant_dashboard', restaurant_slug=restaurant.slug)
+        except Restaurant.DoesNotExist:
+            return render(request, 'restaurant/restaurant_login.html', {
+                'error': 'Você não possui um restaurante associado a esta conta.'
             })
 
     return render(request, 'restaurant/restaurant_login.html')

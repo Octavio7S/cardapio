@@ -1,44 +1,69 @@
 <!DOCTYPE html>
 {% load static %}
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>{% block title %}MENU{% endblock %}</title>
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      {% block title %}
+        MENU
+      {% endblock %}
+    </title>
 
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <link rel="stylesheet" href="{% static 'global/styles.css' %}" />
 
-    {% block extra_css %}{% endblock %}
-    <link rel="stylesheet" href="{% static 'institutional_home.css' %}">
-    <link rel="stylesheet" href="{% static 'restaurant_form.css' %}">
-</head>
-<body>
+    {% block extra_css %}
 
-<header class="site-header">
-    <div class="container header-inner">
-        <h1 class="site-title">{% if restaurant %}{{ restaurant.name }}{% else %}Plataforma Delivery{% endif %}</h1>
+    {% endblock %}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="site-title">
+          {% if restaurant %}
+            {{ restaurant.name }}
+          {% else %}
+            Plataforma Delivery
+          {% endif %}
+        </h1>
 
-        <nav class="main-nav">
+        {% if request.user.is_authenticated %}
+          <nav class="main-nav restaurant-dashboard-nav">
+            <a href="{% url 'restaurant_dashboard' restaurant_slug=restaurant.slug %}">Dashboard</a>
+            <a href="{% url 'restaurant_orders' restaurant_slug=restaurant.slug %}">Orders</a>
+            <a href="{% url 'register_product' restaurant_slug=restaurant.slug %}">New Product</a>
+            <a href="{% url 'kitchen_dashboard' restaurant_slug=restaurant.slug %}">Kitchen</a>
+            <a href="{% url 'restaurant_logout' %}">Logout</a>
+          </nav>
+        {% else %}
+          <nav class="main-nav site-header-nav">
             <a href="/">Início</a>
-            <a href="/restaurants/">Restaurantes</a>
-            <a href="/restaurants/new/">Cadastrar meu restaurante</a>
-            <a href="/cart/">Carrinho</a>
-            <a href="/restaurants/{{ restaurant.slug }}/dashboard/">My restaurant</a>
-            <a href="login/">Login</a>
-        </nav>
-    </div>
-</header>
+            <a href="{% url 'restaurants_list' %}">Restaurantes</a>
+            <a href="{% url 'restaurant_create' %}">Cadastrar meu restaurante</a>
+            <a href="{% url 'restaurant_login' %}">Login</a>
+            <a href="{% url 'cart' %}">Carrinho</a>
+          </nav>
+        {% endif %}
+      </div>
+    </header>
 
-<main>
-    <div class="container content">
-        {% block content %}{% endblock %}
-    </div>
-</main>
+    <main>
+      <div class="container content">
+        {% block content %}
 
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <p>© {% if restaurant %}{{ restaurant.name }}{% else %}Plataforma Delivery{% endif %} — Todos os direitos reservados</p>
-    </div>
-</footer>
+        {% endblock %}
+      </div>
+    </main>
 
-</body>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          ©{% if restaurant %}
+            {{ restaurant.name }}
+          {% else %}
+            Plataforma Delivery
+          {% endif %}— Todos os direitos reservados
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
