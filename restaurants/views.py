@@ -5,6 +5,24 @@ from orders.models import Order, OrderItem
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
+from menu.models import Product, Category
+
+@login_required
+def restaurant_products(request, restaurant_slug):
+    restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
+
+    if restaurant.owner != request.user:
+        return redirect('restaurant_login')
+
+    categories = Category.objects.filter(restaurant=restaurant).order_by('name')
+    products = Product.objects.filter(restaurant=restaurant).order_by('name')
+
+    return render(request, 'restaurant/restaurant_products.html', {
+        'restaurant': restaurant,
+        'categories': categories,
+        'products': products,
+    })
+
 
 @login_required
 def update_order_status(request, order_id):
@@ -29,6 +47,8 @@ def kitchen_dashboard(request, restaurant_slug):
         ]
     ).order_by('-created_at')
 
+    if restaurant.owner != request.user:
+        return redirect('restaurant_login')
 
     return render(request, 'restaurant/kitchen_dashboard.html', {
         'restaurant': restaurant,
@@ -54,19 +74,41 @@ def restaurant_orders(request, restaurant_slug):
     ).order_by('-created_at')
     restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
 
-    
+    if restaurant.owner != request.user:
+        return redirect('restaurant_login')
+
+    if not orders.exists():
+        return render(request, 'restaurant/restaurant_orders.html', {
+            'restaurant': restaurant,
+            'orders': [],
+            'message': 'Nenhum pedido pendente no momento.',
+        })
 
     return render(request, 'restaurant/restaurant_orders.html', {
         'restaurant': restaurant,
         'orders': orders,
     })
 
-
 @login_required
 def restaurant_dashboard(request, restaurant_slug):
     restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
 
+    if restaurant.owner != request.user:
+        return redirect('restaurant_login')
+
     return render(request, 'restaurant/restaurant_dashboard.html', {
+        'restaurant': restaurant,
+    })
+
+
+@login_required
+def restaurant_base(request, restaurant_slug):
+    restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
+
+    if restaurant.owner != request.user:
+        return redirect('restaurant_login')
+
+    return render(request, 'restaurant/restaurant_base.html', {
         'restaurant': restaurant,
     })
 
@@ -98,6 +140,11 @@ def restaurant_login(request):
     if request.user.is_authenticated:
         try:
             restaurant = Restaurant.objects.get(owner=request.user)
+
+            print("USER:", request.user)
+            print("RESTAURANT:", restaurant)
+            print("SLUG:", restaurant.slug)
+
             return redirect('restaurant_dashboard', restaurant_slug=restaurant.slug)
         except Restaurant.DoesNotExist:
             return render(request, 'restaurant/restaurant_login.html', {
@@ -132,15 +179,22 @@ def restaurant_create(request):
         'restaurant_form': restaurant_form,
     })
 
-    ''' if request.method == 'POST':
-        form = RestaurantForm(request.POST, request.FILES)
-        if form.is_valid():
-            restaurant = form.save()
-            return redirect('restaurant_dashboard', restaurant_slug=restaurant.slug)
-    else:
-        form = RestaurantForm()
 
-    return render(request, 'restaurant/restaurant_form.html', {
-        'form': form,
-    })'''
+def restaurant_access(request, restaurant_slug):
+    restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
+    
+    if request.user.is_authenticated:
+        if restaurant.owner == request.user:
+            return redirect('restaurant_dashboard', restaurant_slug=restaurant.slug)
+        else:
+            return redirect('restaurant_login')
+
+    return redirect('restaurant_login')
+
+    if request.user != restaurant.owner:
+        return redirect('restaurant_login')
+    
+    if not restaurant:
+        return redirect('restaurant_login')
+    
     

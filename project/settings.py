@@ -59,6 +59,9 @@ TEMPLATES = [
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [
             BASE_DIR / 'base_templates',
+            BASE_DIR / 'menu' / 'templates',
+            BASE_DIR / 'orders' / 'templates',
+            BASE_DIR / 'restaurants' / 'templates',
         ],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -127,8 +130,8 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 # Serve app-level static files in development
 STATICFILES_DIRS = [
-    BASE_DIR / 'base_templates' / 'static',
-    BASE_DIR / 'menu' / 'static',
-    BASE_DIR / 'orders' / 'static',
-    BASE_DIR / 'restaurants' / 'static',
+    BASE_DIR / 'base_templates' / 'static' / 'global'  ,
+    BASE_DIR / 'menu' / 'static' / 'menu',
+    BASE_DIR / 'orders' / 'static' / 'orders',
+    BASE_DIR / 'restaurants' / 'static' / 'restaurants',
 ]

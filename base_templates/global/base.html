@@ -9,7 +9,7 @@
       {% endblock %}
     </title>
 
-    <link rel="stylesheet" href="{% static 'global/styles.css' %}" />
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
 
     {% block extra_css %}
 
@@ -18,6 +18,7 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
+        {% block navigation %}
         <h1 class="site-title">
           {% if restaurant %}
             {{ restaurant.name }}
@@ -25,16 +26,7 @@
             Plataforma Delivery
           {% endif %}
         </h1>
-
-        {% if request.user.is_authenticated %}
-          <nav class="main-nav restaurant-dashboard-nav">
-            <a href="{% url 'restaurant_dashboard' restaurant_slug=restaurant.slug %}">Dashboard</a>
-            <a href="{% url 'restaurant_orders' restaurant_slug=restaurant.slug %}">Orders</a>
-            <a href="{% url 'register_product' restaurant_slug=restaurant.slug %}">New Product</a>
-            <a href="{% url 'kitchen_dashboard' restaurant_slug=restaurant.slug %}">Kitchen</a>
-            <a href="{% url 'restaurant_logout' %}">Logout</a>
-          </nav>
-        {% else %}
+        
           <nav class="main-nav site-header-nav">
             <a href="/">Início</a>
             <a href="{% url 'restaurants_list' %}">Restaurantes</a>
@@ -42,16 +34,20 @@
             <a href="{% url 'restaurant_login' %}">Login</a>
             <a href="{% url 'cart' %}">Carrinho</a>
           </nav>
-        {% endif %}
+        {% endblock navigation %} 
       </div>
     </header>
 
     <main>
-      <div class="container content">
+      <section>
         {% block content %}
-
         {% endblock %}
-      </div>
+      </section>
+
+      <section>
+        {% block restaurant_content %}
+        {% endblock %}
+      </section>
     </main>
 
     <footer class="site-footer">

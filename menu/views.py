@@ -5,7 +5,9 @@ from django.db.models import Q
 from restaurants.models import Restaurant
 from .models import Product, Category
 from orders.models import Order, OrderItem
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def create_category(request, restaurant_slug):
     restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
 
@@ -22,7 +24,7 @@ def create_category(request, restaurant_slug):
 
     return render(request, 'menu/create_category.html')
 
-
+@login_required
 def register_product(request, restaurant_slug):
     restaurant = get_object_or_404(Restaurant, slug=restaurant_slug)
 
@@ -54,12 +56,12 @@ def register_product(request, restaurant_slug):
         'categories': categories
     })
 
-
 def institutional_home(request):
     return render(request, 'menu/institutional_home.html')
 
 
 def restaurants_list(request):
+
     qs = Restaurant.objects.order_by('name')
     paginator = Paginator(qs, 8)
     page_number = request.GET.get('page')
@@ -67,6 +69,7 @@ def restaurants_list(request):
 
     return render(request, 'menu/restaurants_list.html', {
         'page': page,
+        'paginator': paginator
     })
 
 

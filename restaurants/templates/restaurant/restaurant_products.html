@@ -1,0 +1,22 @@
+{% extends "restaurant/restaurant_base.html" %}
+
+{% block restaurant_content %}
+    <h1>{{ restaurant.name }} - Products</h1>
+
+    {% if products %}
+        <ul>
+            {% for product in products %}
+                <li>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <p>Price: R$ {{ product.price }}</p>
+                    <a href="#">EDITAR PRODUTO</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No products available.</p>
+    {% endif %}
+
+{% endblock restaurant_content %}
+

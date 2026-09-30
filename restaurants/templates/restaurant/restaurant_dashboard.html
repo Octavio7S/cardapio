@@ -1,19 +1,90 @@
-{% extends "global/base.html" %}
-
-
+{% extends "restaurant/restaurant_base.html" %}
 
 {% block title %}{{ restaurant.name }}{% endblock %}
 
+{% block restaurant_content %}
 
-{% block content %}
-<h1>{{ restaurant.name }}</h1>
-<p>{{ restaurant.description }}</p>
-<nav class="main-nav restaurant-dashboard-nav ">
-    <a href="#">Admin</a>
-    <a href="{% url 'restaurant_orders' restaurant_slug=restaurant.slug %}">Orders</a>
-    <a href="{% url 'register_product' restaurant_slug=restaurant.slug %}" class="btn btn-primary">Register Product</a>
-    <a href="{% url 'kitchen_dashboard' restaurant_slug=restaurant.slug %}">Kitchen</a>
-    <a href="{% url 'restaurant_dashboard' restaurant_slug=restaurant.slug %}">Dashboard</a>
-</nav>
+<div class="restaurant-dashboard">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Bom dia! 👋</h1>
+            <p>Aqui está o resumo do seu restaurante.</p>
+        </div>
+
+        <a href="#" class="btn-primary">
+            Ver cardápio
+        </a>
+    </header>
+
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <span class="stat-label">Pedidos hoje</span>
+            <strong>12</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Vendas hoje</span>
+            <strong>R$ 482,00</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Produtos</span>
+            <strong>38</strong>
+        </div>
+
+    </section>
+
+
+    <section class="dashboard-section">
+
+        <div class="section-header">
+            <h2>Pedidos recentes</h2>
+
+            <a href="#">Ver todos</a>
+        </div>
+
+        <div class="orders-card">
+
+            <!-- futuramente entram os pedidos reais -->
+
+            <p>Nenhum pedido recente.</p>
+
+        </div>
+
+    </section>
+
+
+    <section class="dashboard-section">
+
+        <div class="section-header">
+            <h2>Seu restaurante</h2>
+        </div>
+
+        <div class="restaurant-card">
+
+            {% if restaurant.logo %}
+                <img
+                    src="{{ restaurant.logo.url }}"
+                    alt="{{ restaurant.name }}"
+                >
+            {% endif %}
+
+            <div>
+                <h3>{{ restaurant.name }}</h3>
+                <p>{{ restaurant.description }}</p>
+
+                <a href="#">
+                    Configurações
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
 
 {% endblock %}

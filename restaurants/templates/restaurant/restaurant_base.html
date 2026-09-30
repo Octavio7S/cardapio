@@ -1,0 +1,19 @@
+{% extends "global/base.html" %}
+
+  {% block navigation %}
+    <nav class="restaurant-dashboard-nav">
+	    <a href="{% url 'restaurant_dashboard' restaurant_slug=restaurant.slug %}">Dashboard</a>
+	    <a href="{% url 'restaurant_orders' restaurant_slug=restaurant.slug %}">Orders</a>
+	    <a href="{% url 'register_product' restaurant_slug=restaurant.slug %}">New Product</a>
+      <a href="{% url 'kitchen_dashboard' restaurant_slug=restaurant.slug %}">Kitchen</a>	            
+      <a href="{% url 'restaurant_logout' %}">Logout</a>
+	  </nav>
+  {% endblock navigation %}
+
+{% block restaurant_content %}
+  <div class="restaurant-content">
+
+  </div>
+{% endblock restaurant_content %}
+
+
