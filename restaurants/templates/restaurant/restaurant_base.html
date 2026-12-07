@@ -1,4 +1,8 @@
 {% extends "global/base.html" %}
+ {% load static %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'restaurants/restaurant.css' %}" />
+{% endblock extra_css %}
 
   {% block navigation %}
     <nav class="restaurant-dashboard-nav">
@@ -10,10 +14,11 @@
 	  </nav>
   {% endblock navigation %}
 
+
 {% block restaurant_content %}
   <div class="restaurant-content">
 
   </div>
 {% endblock restaurant_content %}
 
-
+ 

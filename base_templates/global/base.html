@@ -8,8 +8,8 @@
         MENU
       {% endblock %}
     </title>
-
-    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+    
+    <link rel="stylesheet" href="{% static 'global/styles.css' %}" />
 
     {% block extra_css %}
 
@@ -17,6 +17,13 @@
   </head>
   <body>
     <header class="site-header">
+      
+      {% block restaurant_header %}
+
+      
+      {% endblock restaurant_header %}
+      
+
       <div class="container header-inner">
         {% block navigation %}
         <h1 class="site-title">
